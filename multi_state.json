@@ -1,0 +1,32 @@
+{
+  "Gold": {
+    "position": 0,
+    "entry_price": null,
+    "entry_date": null,
+    "wait_for_fresh": false
+  },
+  "Silver": {
+    "position": 0,
+    "entry_price": null,
+    "entry_date": null,
+    "wait_for_fresh": false
+  },
+  "S&P 500": {
+    "position": 0,
+    "entry_price": null,
+    "entry_date": null,
+    "wait_for_fresh": true
+  },
+  "EUR/USD": {
+    "position": 0,
+    "entry_price": null,
+    "entry_date": null,
+    "wait_for_fresh": false
+  },
+  "Bitcoin": {
+    "position": 0,
+    "entry_price": null,
+    "entry_date": null,
+    "wait_for_fresh": false
+  }
+}
