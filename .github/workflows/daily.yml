@@ -1,8 +1,6 @@
 name: Daily trading bot
 
 on:
-  schedule:
-    - cron: "0 5 * * *"      # 05:00 UTC = 08:00 in Kampala
   workflow_dispatch:          # lets you press "Run workflow" by hand to test
 
 permissions:
