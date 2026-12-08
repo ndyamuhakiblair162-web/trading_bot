@@ -58,6 +58,8 @@ RISK_PCT = 1.0            # risk at most 1% of a market's share per trade
 STOP_MULT = 3.0           # safety stop = 3 x the average daily move
 ENTER_MID_TREND = False   # False = wait for fresh signals only
 FRESH_DAYS = 3            # a crossover this recent counts as fresh
+MAX_STALE_DAYS = 5        # price data older than this is treated as a data problem
+MIN_MARKETS_OK = 3        # heartbeat says "fail" if fewer markets than this worked
 
 STATE_FILE = "multi_state.json"
 LOG_FILE = "multi_log.csv"
@@ -130,6 +132,11 @@ def analyse_market(market, df, entry, allocation):
     if len(df) < SLOW + 5:
         raise ValueError(f"only {len(df)} bars of data")
 
+    # Don't act on old data: a frozen feed would look like "nothing happened"
+    age_days = (pd.Timestamp.now().normalize() - df.index[-1].normalize()).days
+    if age_days > MAX_STALE_DAYS:
+        raise ValueError(f"price data is {age_days} days old")
+
     signal, fast_ma, slow_ma, trend_start = compute_signal(df)
     sig = int(signal.iloc[-1])
     last_date = df.index[-1]
@@ -197,6 +204,11 @@ def build_message(results, emoji):
                 lines.append(f"{tag['SELL']} {r['name']}: close the trade "
                              f"({r['pnl']:+.1f}% since entry at {r['entry_price']:,.2f})")
         lines.append("")
+    elif errors:
+        lines.append(f"No action needed from the {len(others)} market(s) that "
+                     f"could be checked. {len(errors)} could NOT be checked "
+                     f"(see below).")
+        lines.append("")
     else:
         lines.append("No action needed today.")
         lines.append("")
@@ -248,6 +260,26 @@ def send_telegram(text):
     except Exception as e:
         print(f"Could not reach Telegram: {e}")
     return False
+
+
+def ping_heartbeat(ok):
+    """
+    Tell healthchecks.io the bot ran. If no ping arrives on time, that service
+    alerts you - which catches the case where the bot never ran at all.
+    The URL comes from the HEALTHCHECK_URL secret (cloud) or healthcheck.txt (PC).
+    """
+    import requests
+    url = os.environ.get("HEALTHCHECK_URL", "").strip()
+    if not url and os.path.exists("healthcheck.txt"):
+        with open("healthcheck.txt") as f:
+            url = f.read().strip()
+    if not url:
+        return
+    try:
+        requests.get(url if ok else url.rstrip("/") + "/fail", timeout=15)
+        print("Heartbeat sent." if ok else "Heartbeat sent (marked as failed).")
+    except Exception as e:
+        print(f"Could not send heartbeat: {e}")
 
 
 def find_chat_id():
@@ -323,6 +355,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-save", action="store_true")
     ap.add_argument("--no-telegram", action="store_true")
+    ap.add_argument("--no-ping", action="store_true",
+                    help="don't send the heartbeat to healthchecks.io")
     ap.add_argument("--quiet", action="store_true",
                     help="send Telegram only on BUY/SELL or data problems")
     ap.add_argument("--account", type=float, default=ACCOUNT)
@@ -378,6 +412,11 @@ def main(argv=None):
             print("(Quiet mode: nothing to report, no Telegram message sent.)")
         else:
             send_telegram(build_message(results, emoji=True))
+
+    # Heartbeat: "I ran, and enough markets worked" (or "I ran but it went badly")
+    if not args.no_ping and not args.no_save:
+        ok_markets = sum(1 for r in results if r["ok"])
+        ping_heartbeat(ok_markets >= MIN_MARKETS_OK)
 
 
 if __name__ == "__main__":
