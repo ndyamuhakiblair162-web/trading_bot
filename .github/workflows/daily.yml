@@ -1,7 +1,9 @@
 name: Daily trading bot
 
+# Triggered every morning by cron-job.org (GitHub's own scheduler ran ~9 hours late).
+# You can also press "Run workflow" by hand in the Actions tab to test.
 on:
-  workflow_dispatch:          # lets you press "Run workflow" by hand to test
+  workflow_dispatch:
 
 permissions:
   contents: write             # so the bot can save its positions and log
@@ -30,6 +32,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
         run: python live_bot.py
 
       - name: Save positions and log
