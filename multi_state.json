@@ -15,7 +15,7 @@
     "position": 0,
     "entry_price": null,
     "entry_date": null,
-    "wait_for_fresh": true
+    "wait_for_fresh": false
   },
   "EUR/USD": {
     "position": 0,
