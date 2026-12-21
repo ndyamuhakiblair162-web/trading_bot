@@ -11,7 +11,7 @@
     "entry_price": null,
     "entry_date": null,
     "wait_for_fresh": false,
-    "last_price": 43.138999938964844
+    "last_price": 42.74599838256836
   },
   "S&P 500": {
     "position": 0,
@@ -25,14 +25,14 @@
     "entry_price": null,
     "entry_date": null,
     "wait_for_fresh": false,
-    "last_price": 1.066894292831421
+    "last_price": 1.0730650424957275
   },
   "Bitcoin": {
     "position": 0,
     "entry_price": null,
     "entry_date": null,
     "wait_for_fresh": false,
-    "last_price": 45702.828125
+    "last_price": 47046.83984375
   },
   "_account": {
     "start_balance": 1000.0,
