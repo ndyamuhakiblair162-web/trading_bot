@@ -4,35 +4,35 @@
     "entry_price": null,
     "entry_date": null,
     "wait_for_fresh": false,
-    "last_price": 3677.89990234375
+    "last_price": 3635.89990234375
   },
   "Silver": {
     "position": 0,
     "entry_price": null,
     "entry_date": null,
     "wait_for_fresh": false,
-    "last_price": 42.74599838256836
+    "last_price": 41.92499923706055
   },
   "S&P 500": {
     "position": 0,
     "entry_price": null,
     "entry_date": null,
     "wait_for_fresh": false,
-    "last_price": 7301.330078125
+    "last_price": 7349.16015625
   },
   "EUR/USD": {
     "position": 0,
     "entry_price": null,
     "entry_date": null,
     "wait_for_fresh": false,
-    "last_price": 1.0730650424957275
+    "last_price": 1.068056583404541
   },
   "Bitcoin": {
     "position": 0,
     "entry_price": null,
     "entry_date": null,
     "wait_for_fresh": false,
-    "last_price": 47046.83984375
+    "last_price": 46406.328125
   },
   "_account": {
     "start_balance": 1000.0,
