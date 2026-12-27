@@ -11,7 +11,7 @@
     "entry_price": null,
     "entry_date": null,
     "wait_for_fresh": false,
-    "last_price": 42.42399978637695
+    "last_price": 42.75299835205078
   },
   "S&P 500": {
     "position": 0,
@@ -32,7 +32,7 @@
     "entry_price": null,
     "entry_date": null,
     "wait_for_fresh": false,
-    "last_price": 49187.49609375
+    "last_price": 49856.12890625
   },
   "_account": {
     "start_balance": 1000.0,
